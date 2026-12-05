@@ -22,6 +22,12 @@ export default function LearnScreen({
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, urgent]);
 
+  useEffect(() => {
+    return () => {
+      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    };
+  }, []);
+
   const answer = (text) => {
     const lower = text.toLowerCase();
     const isUrgent = URGENT_WORDS.some((w) => lower.includes(w));
@@ -113,13 +119,14 @@ export default function LearnScreen({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={t.chatPlaceholder}
-          className="flex-1 rounded-full border border-teal/20 bg-white px-4 py-3 text-base text-teal-dark outline-none focus:border-teal transition-colors duration-200"
+          className="flex-1 min-h-[48px] rounded-full border border-teal/25 bg-white px-5 text-base text-teal-dark outline-none focus:border-teal transition-colors duration-200"
         />
         <button
           type="button"
           onClick={mockVoice}
           title={t.voiceInput}
-          className={`rounded-full border border-teal/20 px-3.5 transition-colors duration-200 ${
+          aria-label={t.voiceInput}
+          className={`min-h-[48px] min-w-[48px] rounded-full border border-teal/25 px-3 transition-colors duration-200 ${
             voiceHint ? 'bg-gold text-white border-gold' : 'bg-white text-teal hover:bg-teal-light'
           }`}
         >
@@ -129,7 +136,8 @@ export default function LearnScreen({
           type="button"
           onClick={readAloud}
           title={t.readAloud}
-          className={`rounded-full border border-teal/20 px-3.5 transition-colors duration-200 ${
+          aria-label={t.readAloud}
+          className={`min-h-[48px] min-w-[48px] rounded-full border border-teal/25 px-3 transition-colors duration-200 ${
             speaking ? 'bg-teal text-white' : 'bg-white text-teal hover:bg-teal-light'
           }`}
         >
@@ -138,23 +146,24 @@ export default function LearnScreen({
         <button
           type="submit"
           title={t.chatSend}
-          className="rounded-full bg-teal px-4 text-white hover:bg-teal-dark transition-colors duration-200"
+          aria-label={t.chatSend}
+          className="min-h-[48px] min-w-[48px] rounded-full bg-teal text-white hover:bg-teal-dark transition-colors duration-200 flex items-center justify-center"
         >
           <Send className="w-5 h-5" />
         </button>
       </form>
 
-      <p className="text-xs text-stone-400 text-center mb-6">{t.chatDisclaimer}</p>
+      <p className="text-sm text-stone-500 text-center mb-6">{t.chatDisclaimer}</p>
 
       <div className="grid grid-cols-2 gap-3">
         {LEARN_CARDS.map((c) => (
           <button
             key={c.id}
             onClick={() => setOpenCard(openCard === c.id ? null : c.id)}
-            className="rounded-card bg-white border border-teal/10 p-4 text-left hover:border-teal/30 transition-all duration-200"
+            className="rounded-card bg-white border border-teal/10 p-4 min-h-[56px] text-left hover:border-teal/30 transition-all duration-200"
           >
             <MessageCircle className="w-4 h-4 text-gold-dark mb-2" />
-            <span className="block text-sm font-semibold text-teal-dark leading-snug">
+            <span className="block text-base font-semibold text-teal-dark leading-snug">
               {t[c.titleKey]}
             </span>
             {openCard === c.id && (
