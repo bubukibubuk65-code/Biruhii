@@ -30,6 +30,7 @@ export default function FindHelp({
 
   return (
     <ScreenShell
+        footer={t.footerNote}
       language={languageSwitcher}
       topRight={<ExitButton onExit={onExit} t={t} />}
       bottom={<BottomBar t={t} />}
@@ -49,7 +50,7 @@ export default function FindHelp({
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+            className={`shrink-0 min-h-[44px] rounded-full px-5 py-2.5 text-base font-medium transition-colors duration-200 ${
               filter === f
                 ? 'bg-teal text-white'
                 : 'bg-white text-teal border border-teal/20 hover:bg-teal-light'
@@ -81,15 +82,15 @@ function ProviderCard({ p, t }) {
             {p.name}
           </h2>
           <div className="flex items-center gap-2 mt-1">
-            <span className="rounded-full bg-gold-light px-2.5 py-0.5 text-xs font-medium text-gold-dark">
+            <span className="rounded-full bg-gold-light px-2.5 py-0.5 text-sm font-medium text-gold-dark">
               {t[p.typeKey]}
             </span>
-            <span className="text-sm text-stone-400">{p.distanceKm} km</span>
+            <span className="text-sm text-stone-500">{p.distanceKm} km</span>
           </div>
         </div>
       </div>
 
-      <dl className="text-sm text-stone-600 space-y-1.5 mb-4">
+      <dl className="text-base text-stone-600 space-y-1.5 mb-4">
         <div className="flex items-start gap-2">
           <Clock className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
           <span><span className="font-medium">{t.hours}:</span> {p.hours}</span>
@@ -107,14 +108,14 @@ function ProviderCard({ p, t }) {
       <div className="flex gap-3">
         <a
           href="tel:7711"
-          className="flex-1 rounded-full bg-teal py-2.5 text-center text-sm font-semibold text-white hover:bg-teal-dark transition-colors duration-200 flex items-center justify-center gap-1.5"
+          className="flex-1 min-h-[44px] rounded-full bg-teal py-2.5 text-center text-base font-semibold text-white hover:bg-teal-dark transition-colors duration-200 flex items-center justify-center gap-1.5"
         >
           <Phone className="w-4 h-4" />
           {t.call}
         </a>
         <button
           onClick={() => {}}
-          className="flex-1 rounded-full bg-white border border-teal/25 py-2.5 text-center text-sm font-medium text-teal hover:bg-teal-light transition-colors duration-200 flex items-center justify-center gap-1.5"
+          className="flex-1 min-h-[44px] rounded-full bg-white border border-teal/30 py-2.5 text-center text-base font-medium text-teal hover:bg-teal-light transition-colors duration-200 flex items-center justify-center gap-1.5"
         >
           <Navigation className="w-4 h-4" />
           {t.directions}

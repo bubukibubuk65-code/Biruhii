@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { translations } from '@/i18n/translations';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ExitButton from '@/components/ExitButton';
 import DecoyScreen from '@/screens/DecoyScreen';
 import LanguageScreen from '@/screens/LanguageScreen';
 import AccessScreen from '@/screens/AccessScreen';
@@ -11,7 +12,6 @@ import ReportStatus from '@/screens/ReportStatus';
 import FindHelp from '@/screens/FindHelp';
 import RecordScreen from '@/screens/RecordScreen';
 import LearnScreen from '@/screens/LearnScreen';
-import PlaceholderScreen from '@/screens/PlaceholderScreen';
 
 export default function App() {
   const [screen, setScreen] = useState('decoy');
@@ -97,14 +97,7 @@ export default function App() {
     );
   } else if (screen === 'report') {
     content = safeMode ? (
-      <PlaceholderScreen
-        t={t}
-        title={t.report}
-        description={t.emptyHere}
-        onBack={() => setScreen('home')}
-        onExit={exitToDecoy}
-        languageSwitcher={languageSwitcher}
-      />
+      <PlaceholderNotice t={t} onBack={() => setScreen('home')} onExit={exitToDecoy} languageSwitcher={languageSwitcher} />
     ) : (
       <ReportFlow
         t={t}
@@ -172,6 +165,33 @@ export default function App() {
       <div className="w-full max-w-[420px] bg-cream min-h-screen relative">
         {content}
       </div>
+    </div>
+  );
+}
+
+// Calm empty state shown when the Report flow is blocked in safe mode.
+function PlaceholderNotice({ t, onBack, onExit, languageSwitcher }) {
+  return (
+    <div className="flex flex-col min-h-screen fade-in">
+      <header className="flex items-center justify-end gap-2 px-4 pt-4">
+        <div className="flex items-center gap-2">
+          {languageSwitcher}
+          <ExitButton onExit={onExit} t={t} />
+        </div>
+      </header>
+      <main className="flex-1 px-4 py-6">
+        <div className="flex flex-col items-center text-center pt-20">
+          <h1 className="text-2xl font-bold text-teal-dark font-ethiopic mb-3">{t.report}</h1>
+          <p className="text-base text-stone-400">{t.emptyHere}</p>
+          <button
+            onClick={onBack}
+            className="mt-8 rounded-full bg-teal py-3.5 px-8 text-base font-semibold text-white hover:bg-teal-dark transition-colors duration-200"
+          >
+            {t.back}
+          </button>
+        </div>
+      </main>
+      <p className="px-4 pb-3 text-center text-xs text-stone-400">{t.footerNote}</p>
     </div>
   );
 }

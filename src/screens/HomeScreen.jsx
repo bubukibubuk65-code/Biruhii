@@ -21,6 +21,7 @@ export default function HomeScreen({
 }) {
   return (
     <ScreenShell
+        footer={t.footerNote}
       language={languageSwitcher}
       privacy={<PrivacyBadge t={t} />}
       topRight={<ExitButton onExit={onExit} t={t} />}

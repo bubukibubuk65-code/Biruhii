@@ -502,6 +502,7 @@ export const translations = {
     cardHelpFriend: 'Helping a friend',
     cardHelpFriendBody: 'Listen without judging. Believe her. Ask what she wants, not what you think she should do. Offer to go with her to a service. Keep her secret safe.',
     chatFallback: 'Thank you for asking. Here is general information. If you need more, a support service or the 7711 helpline can help you personally.',
+    footerNote: 'Prototype. All data is fictional.',
   },
   ti: {
     decoyTitle: 'Number Puzzle',
@@ -665,5 +666,6 @@ export const translations = {
     cardHelpFriend: 'Helping a friend',
     cardHelpFriendBody: 'Listen without judging. Believe her. Ask what she wants, not what you think she should do. Offer to go with her to a service. Keep her secret safe.',
     chatFallback: 'Thank you for asking. Here is general information. If you need more, a support service or the 7711 helpline can help you personally.',
+    footerNote: 'Prototype. All data is fictional.',
   },
 };

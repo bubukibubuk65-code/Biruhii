@@ -79,6 +79,7 @@ export default function RecordScreen({
 
   return (
     <ScreenShell
+        footer={t.footerNote}
       language={languageSwitcher}
       topRight={<ExitButton onExit={onExit} t={t} />}
       bottom={<BottomBar t={t} />}

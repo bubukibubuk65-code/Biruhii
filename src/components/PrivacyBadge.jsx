@@ -8,7 +8,7 @@ export default function PrivacyBadge({ t }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 rounded-full bg-teal-light/60 border border-teal/15 px-3 py-1.5 text-xs font-medium text-teal hover:bg-teal-light transition-colors duration-200"
+        className="flex items-center gap-1.5 min-h-[40px] rounded-full bg-teal-light border border-teal/25 px-3.5 text-sm font-medium text-teal-dark hover:bg-teal-light/80 transition-colors duration-200"
       >
         <Shield className="w-3.5 h-3.5" />
         <span>{t.noTraces}</span>

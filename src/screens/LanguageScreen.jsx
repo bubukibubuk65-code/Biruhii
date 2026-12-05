@@ -4,7 +4,7 @@ import ExitButton from '@/components/ExitButton';
 
 export default function LanguageScreen({ t, lang, onLangChange, onContinue, onExit }) {
   return (
-    <ScreenShell topRight={<ExitButton onExit={onExit} t={t} />}>
+    <ScreenShell footer={t.footerNote} topRight={<ExitButton onExit={onExit} t={t} />}>
       <div className="flex flex-col min-h-[70vh]">
         <h1 className="text-2xl font-bold text-teal-dark font-ethiopic text-center mb-8">
           {t.chooseLanguage}

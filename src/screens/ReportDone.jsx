@@ -8,6 +8,7 @@ import ExitButton from '@/components/ExitButton';
 export default function ReportDone({ t, caseKey, consent, onExit, languageSwitcher, onHome }) {
   return (
     <ScreenShell
+        footer={t.footerNote}
       language={languageSwitcher}
       privacy={<PrivacyBadge t={t} />}
       topRight={<ExitButton onExit={onExit} t={t} />}

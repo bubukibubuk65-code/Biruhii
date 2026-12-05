@@ -29,6 +29,7 @@ export default function AccessScreen({
 
   return (
     <ScreenShell
+        footer={t.footerNote}
       privacy={<PrivacyBadge t={t} />}
       topRight={<ExitButton onExit={onExit} t={t} />}
       bottom={<BottomBar t={t} />}
