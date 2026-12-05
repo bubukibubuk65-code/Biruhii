@@ -5,16 +5,13 @@ import DecoyScreen from '@/screens/DecoyScreen';
 import LanguageScreen from '@/screens/LanguageScreen';
 import AccessScreen from '@/screens/AccessScreen';
 import HomeScreen from '@/screens/HomeScreen';
-import PlaceholderScreen from '@/screens/PlaceholderScreen';
 import ReportFlow from '@/screens/ReportFlow';
 import ReportDone from '@/screens/ReportDone';
-
-const PLACEHOLDERS = {
-  findHelp: ['findHelp', 'findHelpDesc'],
-  record: ['record', 'recordDesc'],
-  learn: ['learn', 'learnDesc'],
-  myReports: ['myReports', 'myReportsDesc'],
-};
+import ReportStatus from '@/screens/ReportStatus';
+import FindHelp from '@/screens/FindHelp';
+import RecordScreen from '@/screens/RecordScreen';
+import LearnScreen from '@/screens/LearnScreen';
+import PlaceholderScreen from '@/screens/PlaceholderScreen';
 
 export default function App() {
   const [screen, setScreen] = useState('decoy');
@@ -23,6 +20,7 @@ export default function App() {
   const [auth, setAuth] = useState(null);
   const [reportDraft, setReportDraft] = useState({});
   const [completedReport, setCompletedReport] = useState(null);
+  const [location, setLocation] = useState(null);
 
   const t = translations[lang] ?? translations.en;
 
@@ -34,6 +32,7 @@ export default function App() {
     setAuth(null);
     setReportDraft({});
     setCompletedReport(null);
+    setLocation(null);
   };
 
   const handlePinCorrect = (mode) => {
@@ -53,6 +52,8 @@ export default function App() {
 
   const handleReportComplete = (report) => {
     setCompletedReport(report);
+    if (report.gpsCoords) setLocation(report.gpsCoords);
+    else if (report.region) setLocation(report.region);
     setReportDraft({});
   };
 
@@ -117,16 +118,38 @@ export default function App() {
         onHome={() => setScreen('home')}
       />
     );
-  } else if (PLACEHOLDERS[screen]) {
-    const [titleKey, descKey] = PLACEHOLDERS[screen];
+  } else if (screen === 'myReports') {
     content = (
-      <PlaceholderScreen
+      <ReportStatus
         t={t}
-        title={t[titleKey]}
-        description={
-          safeMode || screen === 'myReports' ? t.emptyHere : t[descKey]
-        }
-        onBack={() => setScreen('home')}
+        safeMode={safeMode}
+        caseKey={completedReport?.caseKey ?? 'K7M2-Q4XP'}
+        onExit={exitToDecoy}
+        languageSwitcher={languageSwitcher}
+      />
+    );
+  } else if (screen === 'findHelp') {
+    content = (
+      <FindHelp
+        t={t}
+        location={location}
+        onExit={exitToDecoy}
+        languageSwitcher={languageSwitcher}
+      />
+    );
+  } else if (screen === 'record') {
+    content = (
+      <RecordScreen
+        t={t}
+        safeMode={safeMode}
+        onExit={exitToDecoy}
+        languageSwitcher={languageSwitcher}
+      />
+    );
+  } else if (screen === 'learn') {
+    content = (
+      <LearnScreen
+        t={t}
         onExit={exitToDecoy}
         languageSwitcher={languageSwitcher}
       />
