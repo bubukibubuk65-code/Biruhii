@@ -156,7 +156,10 @@ export default function ReportFlow({
                 note: t[c.noteKey],
               }))}
               selected={draft.consent}
-              onSelect={(v) => set('consent', v)}
+              onSelect={(v) => {
+                set('consent', v);
+                next();
+              }}
               withNotes
             />
           </StepShell>
@@ -255,8 +258,9 @@ function LocationStep({ t, draft, set }) {
   const [region, setRegion] = useState(draft.region || '');
   const [city, setCity] = useState(draft.city || '');
   const [subcity, setSubcity] = useState(draft.subcity || '');
-  const [gpsState, setGpsState] = useState('idle'); // idle | consent | working | done | denied | failed
+  const [gpsState, setGpsState] = useState('idle'); // idle | working | done | denied | failed
   const [coords, setCoords] = useState(draft.gpsCoords || null);
+  const [manualSaved, setManualSaved] = useState(false);
 
   const requestGps = () => {
     setGpsState('working');
@@ -296,7 +300,7 @@ function LocationStep({ t, draft, set }) {
     set('region', region);
     set('city', city);
     set('subcity', subcity);
-    setGpsState('done');
+    setManualSaved(true);
   };
 
   return (
@@ -348,7 +352,8 @@ function LocationStep({ t, draft, set }) {
       )}
 
       {mode === 'gps' && gpsState === 'done' && coords && (
-        <div className="rounded-card bg-teal-light border border-teal/20 p-5 fade-in">
+        <div className="rounded-card bg-teal-light border border-teal/20 p-5 flex items-start gap-3 fade-in">
+          <MapPin className="w-5 h-5 text-teal shrink-0 mt-0.5" />
           <p className="text-base text-teal-dark font-medium">
             {coords.lat}°, {coords.lng}°
           </p>
@@ -395,6 +400,12 @@ function LocationStep({ t, draft, set }) {
           >
             {t.saveArea}
           </button>
+          {manualSaved && (
+            <p className="text-sm text-teal flex items-center gap-1.5 fade-in">
+              <Check className="w-4 h-4" />
+              {t.locationSaved}
+            </p>
+          )}
         </div>
       )}
 

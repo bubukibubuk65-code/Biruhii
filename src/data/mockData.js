@@ -6,7 +6,7 @@ export const homeCards = [
   { id: 'learn', screen: 'learn', icon: 'BookOpen' },
 ];
 
-export const PLACEHOLDER_SCREENS = ['findHelp', 'record', 'learn', 'myReports'];
+export const PLACEHOLDER_SCREENS = ['myReports'];
 
 // Report flow step types (fictional).
 export const REPORT_TYPES = [

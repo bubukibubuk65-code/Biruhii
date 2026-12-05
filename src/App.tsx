@@ -95,8 +95,17 @@ export default function App() {
         onNavigate={setScreen}
       />
     );
-  } else if (screen === 'report' && !safeMode) {
-    content = (
+  } else if (screen === 'report') {
+    content = safeMode ? (
+      <PlaceholderScreen
+        t={t}
+        title={t.report}
+        description={t.emptyHere}
+        onBack={() => setScreen('home')}
+        onExit={exitToDecoy}
+        languageSwitcher={languageSwitcher}
+      />
+    ) : (
       <ReportFlow
         t={t}
         lang={lang}
@@ -107,7 +116,7 @@ export default function App() {
         languageSwitcher={languageSwitcher}
       />
     );
-  } else if (screen === 'reportDone' && completedReport) {
+  } else if (screen === 'reportDone' && completedReport && !safeMode) {
     content = (
       <ReportDone
         t={t}
